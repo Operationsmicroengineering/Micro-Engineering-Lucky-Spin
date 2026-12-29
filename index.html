@@ -19,10 +19,11 @@ body{margin:0;min-height:100vh;color:#eaf0fb;font-family:'Barlow',system-ui,sans
  background:radial-gradient(800px 500px at 80% 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(700px 600px at 0 60%,color-mix(in srgb,var(--base),#fff 25%),transparent 70%),var(--deep)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(560px,100% - 28px);margin-inline:auto}
-header{padding:22px 0 6px;text-align:center}
-header img{height:54px;width:auto;display:block;margin:0 auto 10px}
-h1{margin:0;font-weight:800;font-size:clamp(38px,9vw,56px);line-height:1.1}
-h1 b{color:var(--accent);font-weight:800}
+header{padding:34px 0 6px;text-align:center}
+h1{margin:0;line-height:1;display:flex;flex-direction:column;align-items:center}
+h1 .co{font-weight:600;font-size:clamp(18px,5.2vw,32px);letter-spacing:.1em;white-space:nowrap;color:#fff;opacity:.92;padding-bottom:6px;position:relative}
+h1 .co::before,h1 .co::after{content:"";display:inline-block;vertical-align:middle;width:clamp(12px,5vw,40px);height:2px;background:var(--accent);margin-inline:8px;border-radius:2px}
+h1 .ls{font-weight:800;font-size:clamp(50px,15.5vw,104px);letter-spacing:-.02em;line-height:1.05;white-space:nowrap;background:linear-gradient(180deg,#fff 10%,var(--accent) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px color-mix(in srgb,var(--accent) 40%,transparent))}
 .lead{color:var(--soft);margin:6px 0 0}
 .card{background:#fff;color:var(--ink);border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 .field{margin-bottom:16px}
@@ -49,7 +50,6 @@ input:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,#fff);border-c
 #wheel{width:100%;height:100%;display:block;transition:transform 5.2s cubic-bezier(.12,.72,.08,1)}
 .pin{position:absolute;top:-22px;left:50%;transform:translateX(-50%);z-index:3;width:0;height:0;border-inline:17px solid transparent;border-top:38px solid #fff;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 .hub{position:absolute;top:50%;left:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--deep);border:5px solid var(--accent);z-index:2;display:grid;place-items:center;overflow:hidden}
-.hub img{width:70%}
 .hello{color:var(--soft);margin:0 0 34px}.hello b{color:#fff}
 #spinBtn{max-width:320px;margin-top:26px;font-size:24px;padding:16px}
 .small-note{color:var(--soft);font-size:14.5px;margin-top:12px}
@@ -81,8 +81,7 @@ footer a{color:var(--soft)}
 <body>
 <div class="wrap">
 <header>
-  <img src="logo.png" alt="MEEG" onerror="this.remove()">
-  <h1>Lucky <b>Spin</b></h1>
+  <h1><span class="co">Micro Engineering</span><span class="ls">Lucky Spin</span></h1>
   <p class="lead" id="lead">Enter your details and spin the wheel. One spin per employee.</p>
 </header>
 
@@ -100,7 +99,7 @@ footer a{color:var(--soft)}
 
   <section class="stage hidden" id="stage">
     <p class="hello">Hello <b id="who"></b></p>
-    <div class="wheel-box"><div class="pin"></div><div class="clip"><canvas id="wheel" width="840" height="840" aria-label="Prize wheel"></canvas></div><div class="hub"><img src="logo.png" alt="" onerror="this.remove()"></div></div>
+    <div class="wheel-box"><div class="pin"></div><div class="clip"><canvas id="wheel" width="840" height="840" aria-label="Prize wheel"></canvas></div><div class="hub"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="var(--accent)" aria-hidden="true"><path d="M12 1.5l2.9 6.6 7.1.7-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.8l7.1-.7z"/></svg></div></div>
     <button class="btn btn-y" id="spinBtn" type="button">Spin the wheel</button>
     <p class="small-note" id="spinNote">One spin only, so make it count.</p>
   </section>
@@ -218,7 +217,7 @@ function confetti(){
 }
 
 /* ---- admin: deliver prizes ---- */
-function route(){const a=location.hash==="#admin";$("home").classList.toggle("hidden",a);$("admin").classList.toggle("hidden",!a)}
+function route(){const a=location.hash==="#admin";$("lead").classList.toggle("hidden",a);$("home").classList.toggle("hidden",a);$("admin").classList.toggle("hidden",!a)}
 addEventListener("hashchange",route);route();
 async function adm(action){
   const m=$("amsg"),pw=$("ap").value,code=$("ac").value.trim().toUpperCase();
