@@ -1,21 +1,21 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>عجلة الحظ | Lucky Spin</title>
-<meta name="description" content="لف عجلة الحظ واكسب جايزتك.">
+<title>Lucky Spin</title>
+<meta name="description" content="Spin the wheel and win a prize.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--base:#06185a;--accent:#00e5b8;--on-accent:#041238;--deep:color-mix(in srgb,var(--base),#000 35%);--soft:#c3d0e8;--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.14);--ink:#0a1a40;--red:#d7263d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:#eaf0fb;font-family:'Cairo',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden;
+body{margin:0;min-height:100vh;color:#eaf0fb;font-family:'Barlow',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden;
  background:radial-gradient(800px 500px at 80% 0,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(700px 600px at 0 60%,color-mix(in srgb,var(--base),#fff 25%),transparent 70%),var(--deep)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{width:min(560px,100% - 28px);margin-inline:auto}
@@ -29,7 +29,7 @@ h1 b{color:var(--accent);font-weight:800}
 label{display:block;font-weight:700;margin-bottom:5px}
 input{width:100%;font:inherit;color:var(--ink);background:#fbfcfe;border:1.5px solid #a9b6c9;border-radius:10px;padding:12px 14px}
 input:focus{outline:3px solid color-mix(in srgb,var(--accent) 45%,#fff);border-color:var(--base)}
-.num{direction:ltr;text-align:right;letter-spacing:.06em}
+.num{letter-spacing:.06em}
 .hint{font-size:14px;color:#5d6b82;margin:4px 0 0}
 .lock{display:flex;gap:10px;background:#eef6f3;border:1px solid #cfe6dd;border-radius:10px;padding:11px 13px;font-size:14.5px;color:#25473b;margin:0 0 16px}
 .btn{font:inherit;font-weight:800;border:0;border-radius:12px;padding:14px 26px;cursor:pointer;width:100%;font-size:19px}
@@ -82,35 +82,35 @@ footer a{color:var(--soft)}
 <div class="wrap">
 <header>
   <img src="logo.png" alt="MEEG" onerror="this.remove()">
-  <h1>عجلة <b>الحظ</b></h1>
-  <p class="lead" id="lead">اكتب بياناتك ولف العجلة. لكل موظف لفة واحدة.</p>
+  <h1>Lucky <b>Spin</b></h1>
+  <p class="lead" id="lead">Enter your details and spin the wheel. One spin per employee.</p>
 </header>
 
 <main id="home">
   <section class="card" id="formCard">
     <form id="f" novalidate>
-      <div class="field"><label for="name">الاسم الثلاثي</label><input id="name" maxlength="60" autocomplete="name" placeholder="مثال: محمد أحمد علي"></div>
-      <div class="field"><label for="nid">الرقم القومي</label><input id="nid" class="num" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="14 رقم"></div>
-      <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>الرقم القومي بنستخدمه عشان كل موظف يلف مرة واحدة بس. مبنخزنوش، بنحفظ منه بصمة مشفرة.</span></div>
+      <div class="field"><label for="name">Full name (three names)</label><input id="name" maxlength="60" autocomplete="name" placeholder="e.g. Mohamed Ahmed Ali"></div>
+      <div class="field"><label for="nid">National ID</label><input id="nid" class="num" inputmode="numeric" maxlength="14" autocomplete="off" placeholder="14 digits"></div>
+      <div class="lock"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:4px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>We use your national ID only to make sure everyone spins once. We do not store it, only an encrypted fingerprint of it.</span></div>
       <input class="hp" id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-y" id="go" type="submit">ادخل العجلة</button>
+      <button class="btn btn-y" id="go" type="submit">Enter the wheel</button>
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
     </form>
   </section>
 
   <section class="stage hidden" id="stage">
-    <p class="hello">أهلا <b id="who"></b></p>
-    <div class="wheel-box"><div class="pin"></div><div class="clip"><canvas id="wheel" width="840" height="840" aria-label="عجلة الجوايز"></canvas></div><div class="hub"><img src="logo.png" alt="" onerror="this.remove()"></div></div>
-    <button class="btn btn-y" id="spinBtn" type="button">لف العجلة</button>
-    <p class="small-note" id="spinNote">لفة واحدة بس، فركز 😉</p>
+    <p class="hello">Hello <b id="who"></b></p>
+    <div class="wheel-box"><div class="pin"></div><div class="clip"><canvas id="wheel" width="840" height="840" aria-label="Prize wheel"></canvas></div><div class="hub"><img src="logo.png" alt="" onerror="this.remove()"></div></div>
+    <button class="btn btn-y" id="spinBtn" type="button">Spin the wheel</button>
+    <p class="small-note" id="spinNote">One spin only, so make it count.</p>
   </section>
 </main>
 
 <main id="admin" class="hidden">
   <section class="card adm">
-    <h2 style="margin:0 0 12px">تسليم الجوايز (للمنظمين)</h2>
-    <div class="field"><label for="ap">كلمة السر</label><input id="ap" type="password" autocomplete="current-password"></div>
-    <div class="field"><label for="ac">كود الجايزة</label><div class="row"><input id="ac" class="num" placeholder="LS-XXXXXX" autocomplete="off"><button class="btn btn-g" id="alook" type="button">بحث</button></div></div>
+    <h2 style="margin:0 0 12px">Prize delivery (organizers)</h2>
+    <div class="field"><label for="ap">Password</label><input id="ap" type="password" autocomplete="current-password"></div>
+    <div class="field"><label for="ac">Prize code</label><div class="row"><input id="ac" class="num" placeholder="LS-XXXXXX" autocomplete="off"><button class="btn btn-g" id="alook" type="button">Search</button></div></div>
     <div class="msg" id="amsg" role="status"></div>
     <div id="ares"></div>
   </section>
@@ -120,14 +120,14 @@ footer a{color:var(--soft)}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="rz">
   <div class="res" id="res">
     <div id="resBody"></div>
-    <div class="acts"><button class="btn btn-g" id="resClose" type="button">تمام</button></div>
+    <div class="acts"><button class="btn btn-g" id="resClose" type="button">OK</button></div>
   </div>
 </div>
 <canvas id="confetti" aria-hidden="true"></canvas>
-<footer>الموقع داخلي لموظفين الشركة · <a href="#admin" id="adminLink">للمنظمين</a></footer>
+<footer>Internal site for company employees · <a href="#admin" id="adminLink">Organizers</a></footer>
 
 <script>
-const CONFIG={APPS_SCRIPT_URL:""};
+const CONFIG={APPS_SCRIPT_URL:"https://script.google.com/macros/s/AKfycbxZydYAaDU65etNVf9SxW1VsdS7r3NccpfIjbS6BAAWWr8xEZWYxbWa3DH0G6QJxXjbBQ/exec"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const latin=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
@@ -156,11 +156,11 @@ function draw(){
     x.fillStyle=n>1&&i===n-1&&n%COLS.length===1?COLS[1]:COLS[i%COLS.length];x.fill();
     x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=4;x.stroke();
     x.save();x.translate(R,R);x.rotate(s+a/2);x.textAlign="right";x.textBaseline="middle";
-    x.direction="rtl";x.fillStyle=(COLS[i%COLS.length]==="#00bfa0")?"#031238":"#fff";
+    x.direction="ltr";x.fillStyle=(COLS[i%COLS.length]==="#00bfa0")?"#031238":"#fff";
     let fs=Math.min(50,Math.max(26,Math.floor(2*Math.PI*R*.5/n*.55)));
-    x.font="800 "+fs+"px Cairo,system-ui,sans-serif";
-    const max=R*.62;while(x.measureText(t).width>max&&fs>18){fs-=2;x.font="800 "+fs+"px Cairo,system-ui,sans-serif"}
-    x.fillText(t,R-36,0);x.restore();
+    x.font="800 "+fs+"px Barlow,system-ui,sans-serif";
+    const max=R*.74;while(x.measureText(t).width>max&&fs>18){fs-=2;x.font="800 "+fs+"px Barlow,system-ui,sans-serif"}
+    x.fillText(t,R-30,0);x.restore();
   });
   x.beginPath();x.arc(R,R,R-3,0,7);x.strokeStyle="rgba(255,255,255,.9)";x.lineWidth=6;x.stroke();
 }
@@ -171,15 +171,15 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>LABELS.len
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();const m=$("msg");
   const name=$("name").value.trim().replace(/\s+/g," "),nid=latin($("nid").value).replace(/\D/g,"");
-  if(name.split(" ").filter(w=>w.length>1).length<3)return show(m,"err","اكتب اسمك ثلاثي.");
-  if(!validNid(nid))return show(m,"err","الرقم القومي مش صحيح. لازم يكون 14 رقم.");
-  if(!CONFIG.APPS_SCRIPT_URL)return show(m,"err","العجلة لسه مفتوحتش.");
+  if(name.split(" ").filter(w=>w.length>1).length<3)return show(m,"err","Enter your full name (three names).");
+  if(!validNid(nid))return show(m,"err","The national ID is not valid. It must be 14 digits.");
+  if(!CONFIG.APPS_SCRIPT_URL)return show(m,"err","The wheel is not open yet.");
   $("go").disabled=true;m.className="msg";
   try{
     const j=await api("check",{name,nid,website:$("site").value});
-    if(!j.ok)show(m,"err",esc(j.error||"حصلت مشكلة. جرب تاني."));
-    else{ME={name,nid};setWheel(j.wheel);$("who").textContent=name.split(" ")[0];$("formCard").classList.add("hidden");$("stage").classList.remove("hidden");$("lead").textContent="دوس على الزرار ولف العجلة.";$("stage").scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})}
-  }catch(x){show(m,"err","معرفناش نوصل للسيرفر. اتأكد من النت وجرب تاني.")}
+    if(!j.ok)show(m,"err",esc(j.error||"Something went wrong. Please try again."));
+    else{ME={name,nid};setWheel(j.wheel);$("who").textContent=name.split(" ")[0];$("formCard").classList.add("hidden");$("stage").classList.remove("hidden");$("lead").textContent="Press the button to spin the wheel.";$("stage").scrollIntoView({behavior:calm?"auto":"smooth",block:"center"})}
+  }catch(x){show(m,"err","We couldn't reach the server. Check your connection and try again.")}
   $("go").disabled=false;
 });
 
@@ -188,8 +188,8 @@ let busy=false;
 $("spinBtn").addEventListener("click",async()=>{
   if(busy||!ME)return;busy=true;$("spinBtn").disabled=true;$("spinNote").textContent="";
   let j;
-  try{j=await api("spin",{name:ME.name,nid:ME.nid})}catch(x){j={ok:false,error:"معرفناش نوصل للسيرفر. جرب تاني."}}
-  if(!j.ok){busy=false;$("spinBtn").disabled=false;$("spinNote").textContent=j.error||"حصلت مشكلة.";if(j.already){$("spinBtn").classList.add("hidden")}return}
+  try{j=await api("spin",{name:ME.name,nid:ME.nid})}catch(x){j={ok:false,error:"We couldn't reach the server. Please try again."}}
+  if(!j.ok){busy=false;$("spinBtn").disabled=false;$("spinNote").textContent=j.error||"Something went wrong.";if(j.already){$("spinBtn").classList.add("hidden")}return}
   const same=j.wheel.length===LABELS.length&&j.wheel.every((t,i)=>t===LABELS[i]);
   if(!same){ROT=0;$("wheel").style.transition="none";$("wheel").style.transform="rotate(0)";setWheel(j.wheel);void $("wheel").offsetWidth;$("wheel").style.transition=""}
   const n=j.wheel.length,seg=360/n,jit=(Math.random()-.5)*seg*.6;
@@ -200,10 +200,10 @@ $("spinBtn").addEventListener("click",async()=>{
 function result(j){
   const win=j.win;
   $("resBody").innerHTML=win
-   ?`<small>مبروك يا ${esc(ME.name.split(" ")[0])}! كسبت</small><div class="pz">${esc(j.prize)}</div><small>كود الجايزة</small><div class="code">${esc(j.code)}</div><p>خد سكرين شوت للكود ده، واروح للمنظم ومعاك كارنيه الشركة عشان تستلم جايزتك.</p>`
-   :`<div class="lose"><small>النتيجة</small><div class="pz">${esc(j.prize)}</div></div><p>مش النهارده. شكرا على المشاركة!</p>`;
+   ?`<small>Congratulations ${esc(ME.name.split(" ")[0])}! You won</small><div class="pz">${esc(j.prize)}</div><small>Prize code</small><div class="code">${esc(j.code)}</div><p>Take a screenshot of this code. Bring it, with your company ID card, to the organizer to collect your prize.</p>`
+   :`<div class="lose"><small>Result</small><div class="pz">${esc(j.prize)}</div></div><p>Not this time. Thanks for playing!</p>`;
   $("modal").classList.add("on");$("resClose").focus();
-  $("spinBtn").classList.add("hidden");$("spinNote").textContent=win?"خد سكرين شوت للكود.":"";
+  $("spinBtn").classList.add("hidden");$("spinNote").textContent=win?"Take a screenshot of the code.":"";
   if(win&&!calm)confetti();
   ME=null;
 }
@@ -222,15 +222,15 @@ function route(){const a=location.hash==="#admin";$("home").classList.toggle("hi
 addEventListener("hashchange",route);route();
 async function adm(action){
   const m=$("amsg"),pw=$("ap").value,code=$("ac").value.trim().toUpperCase();
-  if(!pw||!code)return show(m,"err","اكتب كلمة السر والكود.");
+  if(!pw||!code)return show(m,"err","Enter the password and the code.");
   m.className="msg";
   try{
     const j=await api(action,{password:pw,code});
-    if(!j.ok){$("ares").innerHTML="";return show(m,"err",esc(j.error||"حصلت مشكلة."))}
-    const st=!j.win?'<span class="tag n">مفيش جايزة (حظ أوفر)</span>':(j.delivered?`<span class="tag y">اتسلمت ${j.at?("("+esc(j.at)+")"):""}</span>`:'<span class="tag n">لسه ما اتسلمتش</span>');
-    $("ares").innerHTML=`<div class="box"><div>الاسم: <b>${esc(j.name)}</b></div><div class="pz">${esc(j.prize)}</div>${st}${j.win&&!j.delivered?'<div style="margin-top:12px"><button class="btn btn-y" id="dl" type="button">تأكيد التسليم</button></div>':""}${j.justNow?'<p style="margin:10px 0 0;color:#1d6b3f;font-weight:700">اتسجل التسليم.</p>':""}<p class="hint">اتأكد إن الاسم يطابق كارنيه الموظف قبل التسليم.</p></div>`;
+    if(!j.ok){$("ares").innerHTML="";return show(m,"err",esc(j.error||"Something went wrong."))}
+    const st=!j.win?'<span class="tag n">No prize</span>':(j.delivered?`<span class="tag y">Delivered ${j.at?("("+esc(j.at)+")"):""}</span>`:'<span class="tag n">Not delivered yet</span>');
+    $("ares").innerHTML=`<div class="box"><div>Name: <b>${esc(j.name)}</b></div><div class="pz">${esc(j.prize)}</div>${st}${j.win&&!j.delivered?'<div style="margin-top:12px"><button class="btn btn-y" id="dl" type="button">Confirm delivery</button></div>':""}${j.justNow?'<p style="margin:10px 0 0;color:#1d6b3f;font-weight:700">Delivery recorded.</p>':""}<p class="hint">Check that the name matches the employee ID card before handing over the prize.</p></div>`;
     const b=$("dl");if(b)b.onclick=()=>adm("deliver");
-  }catch(x){show(m,"err","معرفناش نوصل للسيرفر.")}
+  }catch(x){show(m,"err","We couldn't reach the server.")}
 }
 $("alook").addEventListener("click",()=>adm("lookup"));
 $("ac").addEventListener("keydown",e=>{if(e.key==="Enter")adm("lookup")});
